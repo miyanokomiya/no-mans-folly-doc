@@ -7,5 +7,8 @@ Links
 ## Development
 Push to `main` branch.
 
+### Update the docs with recent app changes
+Run `/update-docs` in a [Claude Code](https://code.claude.com/docs) session opened on this repository. It reviews the app changes since the last run and opens a pull request.
+
 ### Deployment
 `main` branch is automatically deployed to the production.
