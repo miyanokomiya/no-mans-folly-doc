@@ -3,7 +3,7 @@
 ## Turn on / off
 You can turn on / off the preview dialog in the setting panel.
 
-![](/assets/setting-panel.png)
+![](/assets/setting-panel.png){width=300}
 
 You can also turn on or off the dialog by pressing `p` key in the main canvas.
 

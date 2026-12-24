@@ -3,7 +3,7 @@
 ## Turn on / off
 Line attachment functionality can be turned on / off in the setting panel.
 
-![](/assets/setting-panel.png)
+![](/assets/setting-panel.png){width=300}
 
 You can also change it by pressing `a` key while moving shapes.
 
@@ -33,13 +33,19 @@ Anchor point determines where the shape attaches to the line based at. You can a
 
 ![](/assets/shape-line-attachment-anchor.png)
 
+### Clip out
+Turn on `Clip out` to hide the part of the line behind the attached shape. This is useful for shapes without fill, such as symbols on a circuit.
+
+## Keep attached shapes in place
+Hold `Alt` (or `Option` on Mac) while modifying a line to preserve the positions of the shapes attached to it.
+
 ## Caveats
-This functionality is pretty vertile and you can create complex dependency graph by attaching lines to shapes as well as shapes to lines. Hoever, there're some caveats due to its complexity.
+This functionality is pretty versatile and you can create complex dependency graph by attaching lines to shapes as well as shapes to lines. However, there are some caveats due to its complexity.
 
 <video controls="controls" muted src="/assets/shape-line-attachment-magic-circle.mp4" />
 
-### Circuler dependency
-Snapping result would be unstable when circuler dependency exists in an unit.
+### Circular dependency
+Snapping result would be unstable when a circular dependency exists in a unit.
 
 ### Performance
 Application performance would get worse as dependency graph becomes deep and complex.
