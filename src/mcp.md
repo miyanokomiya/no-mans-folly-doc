@@ -55,6 +55,7 @@ Keep the token secret. It prevents other websites and people from connecting to 
 ## What AI can do
 - List all sheets, and read any sheet.
 - Add, update and delete shapes, texts and connectors in the open sheet.
+- Label connectors, choose line styles, line heads and where they attach, and group shapes.
 - Export the open sheet, or some shapes in it, as an SVG file. Files are saved in the `.no-mans-folly-mcp/exports` folder in your home folder.
 
 For example, you can ask "Draw a sequence of the login process in No-man's folly", or "Change the color of all databases in the open sheet to blue".
@@ -62,7 +63,7 @@ For example, you can ask "Draw a sequence of the login process in No-man's folly
 ### Restrictions
 - AI can edit only the open sheet.
 - AI can't change or delete locked shapes. Lock shapes you want to protect.
-- AI can add only basic shapes, text shapes and connectors.
+- AI can add only basic shapes, text shapes, connectors and groups. It can't add tables, frames and other shapes with layouts.
 - Styles for a part of text, such as a bold word, are lost when AI rewrites the text.
 
 ## Undo changes made by AI
