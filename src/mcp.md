@@ -1,0 +1,98 @@
+# AI clients (MCP)
+
+:::warning Experimental
+This functionality is experimental. Its behavior may change.
+:::
+
+AI clients such as Claude Code and Claude Desktop can read and edit the diagram you're opening via the local MCP server.
+
+The server runs on your device, and the application in your browser connects to it directly. Your diagram isn't sent to the server of No-man's folly. However, **AI clients send what they read to their AI models**.
+
+## Requirements
+- [Node.js](https://nodejs.org/) 22 or later
+- An AI client that supports local MCP servers. AI clients running only on the web or mobile devices can't use this functionality.
+- Google Chrome or other Chromium based browsers are recommended.
+
+## Register the server
+### Claude Code
+Run this command, then start Claude Code.
+
+```sh
+claude mcp add --scope user no-mans-folly -- npx -y no-mans-folly-mcp
+```
+
+### Claude Desktop
+1. Open `Settings...` from the `Claude` menu, and click `Edit Config` in the `Developer` tab.
+2. Add `no-mans-folly` to `mcpServers` in the file.
+3. Quit Claude Desktop completely, then start it again.
+
+```json
+{
+  "mcpServers": {
+    "no-mans-folly": {
+      "command": "npx",
+      "args": ["-y", "no-mans-folly-mcp"]
+    }
+  }
+}
+```
+
+### Other clients
+Register `npx -y no-mans-folly-mcp` as a local (stdio) server. See the documentation of your client.
+
+## Connect the application
+1. Ask the AI client "Check the connection of No-man's folly". It shows the port and the token.
+2. Open a diagram in [No-man's folly](https://no-mans-folly.com/).
+3. Open the `Realtime` tab in the right panel, and enter the port and the token in `Local MCP server`.
+4. Click `Connect`. When the browser asks for permission to access other apps and services on this device or the local network, allow it.
+
+The port and the token are saved in the browser, so you only have to click `Connect` from the next time. You need to connect again after the AI client restarts or you open another workspace.
+
+:::tip
+Keep the token secret. It prevents other websites and people from connecting to the server.
+:::
+
+## What AI can do
+- List all sheets, and read any sheet.
+- Add, update and delete shapes and connectors in the open sheet.
+- Export the open sheet, or some shapes in it, as an SVG file. Files are saved in the `.no-mans-folly-mcp/exports` folder in your home folder.
+
+For example, you can ask "Draw a sequence of the login process in No-man's folly", or "Change the color of all databases in the open sheet to blue".
+
+### Restrictions
+- AI can edit only the open sheet.
+- AI can't change or delete locked shapes. Lock shapes you want to protect.
+- AI can add only basic shapes and connectors.
+- AI can't edit texts of text shapes, board shapes and tree shapes.
+
+## Undo changes made by AI
+`Undo AI edit` appears at the bottom of the application after AI changes the sheet. It reverts changes made by AI one by one. Regular undo reverts only your changes.
+
+- When both you and AI changed the same property, your later change remains.
+- Shapes added by AI are removed even if you changed them afterwards.
+- The history is cleared when you switch sheets.
+
+## Troubleshooting
+### Failed to connect
+- Make sure that the AI client is running.
+- Check the port and the token again.
+- Check if the browser allows the site to access the local network. You can change it in the site settings of the browser.
+
+### The port is already in use
+Only one AI client can use a port at a time. Close other AI clients, or set another port to `FOLLY_MCP_PORT`, then enter the same port in the application.
+
+```sh
+claude mcp add --scope user no-mans-folly --env FOLLY_MCP_PORT=47292 -- npx -y no-mans-folly-mcp
+```
+
+### The realtime room is disconnected
+The realtime room and the local MCP server can't be used at the same time.
+
+## Settings
+These environment variables are available.
+
+| Name | Description | Default |
+| --- | --- | --- |
+| `FOLLY_MCP_PORT` | Port the application connects to | `47291` |
+| `FOLLY_MCP_EXPORT_DIR` | Folder where SVG files are saved | `~/.no-mans-folly-mcp/exports` |
+| `FOLLY_MCP_TOKEN_FILE` | File where the token is saved. Delete it and restart the AI client to renew the token. | `~/.no-mans-folly-mcp/token` |

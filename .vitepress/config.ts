@@ -52,6 +52,10 @@ const themeConfig = {
       text: "Offline support",
       link: "/offline",
     },
+    {
+      text: "AI clients (MCP)",
+      link: "/mcp",
+    },
   ],
 };
 type ThemeConfig = typeof themeConfig;
@@ -113,6 +117,10 @@ const themeConfigJA: ThemeConfig = {
     {
       text: "オフラインサポート",
       link: "/ja/offline",
+    },
+    {
+      text: "AIクライアント (MCP)",
+      link: "/ja/mcp",
     },
   ],
 };
