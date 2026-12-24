@@ -23,6 +23,10 @@ Sheet file can be dropped into other sheet in the app and you can import shapes 
 Although this operation can be done to a sheet of other diagram, asset files aren't transported by this operation.
 [Export as Folly SVG](/export.html#export-as-folly-svg) would be helpful for that purpose.
 
+### Reduce the file size
+Sheet files grow as you edit them because they contain metadata for merging changes. Select `File` > `Clean sheet` to delete the metadata of the current sheet.  
+This may cause inconsistency if you merge the sheet with another version of it later. It does no harm when there's no other version.
+
 ## Asset folder
 All asset files that have been used in the diagram are saved in the `assets` folder.
 
@@ -32,5 +36,8 @@ Currently, there's no good way to know which asset files aren't used in the diag
 ## Without workspace
 You can make a diagram with no workspace, but the diagram data will be gone unless it's saved to a workspace before you leave the page.
 
+## Move to another workspace
+Select `File` > `Export workspace` to copy the whole diagram to another folder, on your device or in Google Drive.
+
 ## File format
-The formart of `diagram.folly` and `[sheet id].folly` files are binary format provided by [Yjs](https://docs.yjs.dev/).
+The format of `diagram.folly` and `[sheet id].folly` files are binary format provided by [Yjs](https://docs.yjs.dev/).
