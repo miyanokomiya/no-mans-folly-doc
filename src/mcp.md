@@ -57,9 +57,10 @@ Keep the token secret. It prevents other websites and people from connecting to 
 - Add, update and delete shapes, texts and connectors in the open sheet.
 - Label connectors, choose line styles, line heads and where they attach, and group shapes.
 - Add tables, edit their cells, insert and delete rows and columns, and connect rows to other shapes.
+- Find labels that don't fit their shapes, and grow the shapes to fit them.
 - Export the open sheet, or some shapes in it, as an SVG file. Files are saved in the `.no-mans-folly-mcp/exports` folder in your home folder.
 
-For example, you can ask "Draw a sequence of the login process in No-man's folly", "Add a row for phone numbers to the users table", or "Change the color of all databases in the open sheet to blue".
+For example, you can ask "Draw a sequence of the login process in No-man's folly", "Add a row for phone numbers to the users table", "Fix the labels that don't fit", or "Change the color of all databases in the open sheet to blue".
 
 ### Restrictions
 - AI can edit only the open sheet.
