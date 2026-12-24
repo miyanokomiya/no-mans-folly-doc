@@ -10,6 +10,12 @@ This property can be set in the inspector panel.
 This property can be set in the inspector panel.
 ![Screenshot for no export](/assets/vn-noexport.png)
 
+## No bounds within group
+When this is turned on, the shape doesn't contribute to the bounds of its parent group. It's useful for decorations that stick out of the group.
+
+## Ignore as snap target
+When this is turned on, other shapes don't snap to the shape. See [Snap](/settings/snap#ignore-a-specific-shape).
+
 ## Group constraints
 You can set specific behavior to child shapes within the group via group constraint properties.  
 These properties can be set in the inspector panel.
