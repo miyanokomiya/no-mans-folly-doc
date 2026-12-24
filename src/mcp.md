@@ -49,7 +49,7 @@ Register `npx -y no-mans-folly-mcp` as a local (stdio) server. See the documenta
 The port and the token are saved in the browser, so you only have to click `Connect` from the next time. You need to connect again after the AI client restarts or you open another workspace.
 
 :::tip
-Keep the token secret. It prevents other websites and people from connecting to the server.
+Keep the token secret. It prevents other websites and people from connecting to the server. The token shown by the AI client remains in its conversation, but it works only on your device.
 :::
 
 ## What AI can do
@@ -64,14 +64,14 @@ For example, you can ask "Draw a sequence of the login process in No-man's folly
 
 ### Restrictions
 - AI can edit only the open sheet.
-- AI can't change or delete locked shapes. Lock shapes you want to protect.
+- AI can't change or delete locked shapes. Lock shapes you want to protect. Locked shapes can still be adjusted automatically, such as connectors following the shapes they're attached to.
 - AI can add only basic shapes, text shapes, tables, connectors and groups. It can't add frames and other shapes with layouts, merge cells other than the title of a table, or put shapes other than text in cells.
 - Styles for a part of text, such as a bold word, are lost when AI rewrites the text.
 
 ## Undo changes made by AI
 `Undo AI edit` appears at the bottom of the application after AI changes the sheet. It reverts changes made by AI one by one. Regular undo reverts only your changes.
 
-- When both you and AI changed the same property, your later change remains.
+- When both you and AI changed the same property, your later change remains. If nothing is left to revert in a change, the previous change is reverted instead.
 - Shapes added by AI are removed even if you changed them afterwards.
 - The history is cleared when you switch sheets.
 
