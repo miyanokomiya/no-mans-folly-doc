@@ -4,25 +4,65 @@
 This functionality is experimental. Its behavior may change.
 :::
 
-AI clients such as Claude Code and Claude Desktop can read and edit the diagram you're opening via the local MCP server.
+AI clients such as Claude can read and edit the diagram you're opening. There are two ways to connect them.
 
-The server runs on your device, and the application in your browser connects to it directly. Your diagram isn't sent to the server of No-man's folly. However, **AI clients send what they read to their AI models**.
+| | [AI access](#ai-access) | [Local MCP server](#local-mcp-server) |
+| --- | --- | --- |
+| AI clients | Claude on the web, and clients on your device such as Claude Code | Clients on your device, such as Claude Code and Claude Desktop |
+| What you install | Nothing | [Node.js](https://nodejs.org/) |
+| Where your diagram goes | To the AI client through the server of No-man's folly, which doesn't store it | To the AI client directly on your device |
 
-## Requirements
+In both ways, **AI clients send what they read to their AI models**.
+
+## AI access
+### Connect Claude on the web
+1. Open a diagram in [No-man's folly](https://no-mans-folly.com/).
+2. Open the `AI` tab in the right panel, and turn on `AI access`.
+3. Copy the address in `How to connect`.
+4. In the same browser, open the [connectors page](https://claude.ai/customize/connectors) of Claude, and add a custom connector with the address. See [the guide of Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) for the details, including Team and Enterprise plans.
+5. Connect it, and click `Allow` in the page of No-man's folly.
+6. Ask Claude "What is open in No-man's folly?".
+
+:::warning
+Click `Allow` only if you have just started connecting from your own AI client. If someone sent you the page, click `Deny`. Otherwise, they could see or change your diagram.
+:::
+
+### Connect Claude Code
+Copy the address in the same way, then run these commands. Click `Allow` in the browser where you turned on `AI access`.
+
+```sh
+claude mcp add --scope user --transport http no-mans-folly-remote <address>
+claude mcp login no-mans-folly-remote
+```
+
+Other AI clients on your device that support remote MCP servers may work as well, but they haven't been tested.
+
+### Control the access
+- AI clients can read all sheets of any diagram you open in the browser tab where `AI access` is on. It can be on in only one tab at a time.
+- AI clients can edit the open sheet, and add, rename or open sheets, only while `Allow editing` is on. It's off by default.
+- Turn off `AI access` to stop it for now. The AI clients can use it again when you turn it on.
+- Click `Disconnect all AI apps` in `How to connect` to remove the access you allowed. The access also expires when it hasn't been used for 30 days.
+
+See [Privacy Policy](https://no-mans-folly.com/terms/privacy-policy/#ai-access) for how your data is handled.
+
+## Local MCP server
+The server runs on your device, and the application in your browser connects to it directly. Your diagram isn't sent to the server of No-man's folly.
+
+### Requirements
 - [Node.js](https://nodejs.org/) 22 or later
-- An AI client that supports local MCP servers. AI clients running only on the web or mobile devices can't use this functionality.
+- An AI client that supports local MCP servers. AI clients running only on the web or mobile devices can't use this server. Use [AI access](#ai-access) for Claude on the web.
 - Google Chrome or other Chromium based browsers are recommended.
 - Internet access. `npx` checks for the latest version of the server whenever it starts.
 
-## Register the server
-### Claude Code
+### Register the server
+#### Claude Code
 Run this command, then start Claude Code.
 
 ```sh
 claude mcp add --scope user no-mans-folly -- npx -y no-mans-folly-mcp
 ```
 
-### Claude Desktop
+#### Claude Desktop
 1. Open `Settings...` from the `Claude` menu, and click `Edit Config` in the `Developer` tab.
 2. Add `no-mans-folly` to `mcpServers` in the file.
 3. Quit Claude Desktop completely, then start it again.
@@ -38,13 +78,13 @@ claude mcp add --scope user no-mans-folly -- npx -y no-mans-folly-mcp
 }
 ```
 
-### Other clients
+#### Other clients
 Register `npx -y no-mans-folly-mcp` as a local (stdio) server. See the documentation of your client.
 
-## Connect the application
+### Connect the application
 1. Ask the AI client "Check the connection of No-man's folly". It shows the port and the token.
 2. Open a diagram in [No-man's folly](https://no-mans-folly.com/).
-3. Open the `MCP` tab in the right panel, and enter the port and the token in `Local MCP server`.
+3. Open the `AI` tab in the right panel, open `Advanced: local MCP server`, and enter the port and the token.
 4. Click `Connect`. When the browser asks for permission to access other apps and services on this device or the local network, allow it.
 
 The port and the token are saved in the browser, so you only have to click `Connect` from the next time. You need to connect again after you reload the page, the AI client restarts, or you open another workspace. Only one browser tab can be connected at a time.
@@ -64,12 +104,12 @@ Keep the token secret. It prevents other websites and people from connecting to 
 - Label connectors, choose line styles, line heads and where they attach, and group shapes.
 - Add tables, edit their cells, insert and delete rows and columns, and connect rows to other shapes.
 - Find labels that don't fit their shapes, and grow the shapes to fit them.
-- Export the open sheet, or some shapes in it, as an SVG file. Files are saved in the `.no-mans-folly-mcp/exports` folder in your home folder.
+- Export the open sheet, or some shapes in it, as an SVG file. This is available only with the local MCP server. Files are saved in the `.no-mans-folly-mcp/exports` folder in your home folder.
 
 For example, you can ask "Draw a sequence of the login process in No-man's folly", "Make an org chart of this team on a new sheet", "Draw an AWS architecture that resizes images uploaded to S3, with icons", "Add a row for phone numbers to the users table", "Fix the labels that don't fit", or "Change the color of all databases in the open sheet to blue".
 
 ### Icons
-The local MCP server downloads the list of icons from the website of No-man's folly when AI searches for icons or reads a sheet having them, and downloads each icon when AI places it. This doesn't send your diagram. Icons in the diagram are saved in your workspace.
+The local MCP server, or your browser when you use AI access, downloads the list of icons from the website of No-man's folly when AI searches for icons or reads a sheet having them, and downloads each icon when AI places it. This doesn't send your diagram. Icons in the diagram are saved in your workspace.
 
 These icons are provided by third parties. Follow the terms of [AWS](https://aws.amazon.com/architecture/icons/) and [Google Cloud](https://cloud.google.com/icons) when you use them.
 
@@ -89,7 +129,7 @@ These icons are provided by third parties. Follow the terms of [AWS](https://aws
 - The history is cleared when you or AI switch sheets.
 - Adding and renaming sheets can't be undone.
 
-## Troubleshooting
+## Troubleshooting of the local MCP server
 ### Failed to connect
 - Make sure that the AI client is running.
 - Check the port and the token again.
@@ -108,7 +148,7 @@ claude mcp add --scope user no-mans-folly --env FOLLY_MCP_PORT=47292 -- npx -y n
 ### The realtime room is disconnected
 The realtime room and the local MCP server can't be used at the same time.
 
-## Settings
+## Settings of the local MCP server
 These environment variables are available.
 
 | Name | Description | Default |

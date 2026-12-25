@@ -18,7 +18,7 @@ No-man's follyはブラウザ上で動作します。アカウントの作成は
 
 - **左上**: ファイルメニュー、保存状態、シート一覧。
 - **右側のツールバー**: 範囲選択、[シェイプ](/ja/shape-basics)、[ライン](/ja/shape-line)、[テキスト](/ja/shape-text)、レイアウト([アラインボックス](/ja/shape-alignbox)、[テーブル](/ja/shape-table)、[ツリー](/ja/shape-tree)、[ボード](/ja/shape-board))。
-- **右端のタブ**: インスペクター、シェイプツリー、[フレーム](/ja/frames/frame)、[ビューポート](/ja/navigation#viewports)、[アイコンとテンプレート](/ja/templates-icons)、[リアルタイム](/ja/realtime)、[MCP](/ja/mcp)、設定。
+- **右端のタブ**: インスペクター、シェイプツリー、[フレーム](/ja/frames/frame)、[ビューポート](/ja/navigation#viewports)、[アイコンとテンプレート](/ja/templates-icons)、[リアルタイム](/ja/realtime)、[AI](/ja/mcp)、設定。
 - **右下**: ズーム、元に戻す、やり直す、ヘルプ。
 - **左下**: その時点で利用可能なキーの一覧。シェイプの選択やドラッグに応じて内容が変わるため、新しい操作を見つける手がかりになります。[キーボードショートカット](/ja/shortcuts)も参照してください。
 
