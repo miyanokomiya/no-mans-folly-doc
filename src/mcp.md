@@ -43,7 +43,7 @@ Register `npx -y no-mans-folly-mcp` as a local (stdio) server. See the documenta
 ## Connect the application
 1. Ask the AI client "Check the connection of No-man's folly". It shows the port and the token.
 2. Open a diagram in [No-man's folly](https://no-mans-folly.com/).
-3. Open the `Realtime` tab in the right panel, and enter the port and the token in `Local MCP server`.
+3. Open the `MCP` tab in the right panel, and enter the port and the token in `Local MCP server`.
 4. Click `Connect`. When the browser asks for permission to access other apps and services on this device or the local network, allow it.
 
 The port and the token are saved in the browser, so you only have to click `Connect` from the next time. You need to connect again after the AI client restarts or you open another workspace.
