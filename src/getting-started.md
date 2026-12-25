@@ -18,7 +18,7 @@ Once a workspace is open, every change is saved automatically. See [Workspace fi
 
 - **Top left**: The `File` menu, the save status and the list of sheets.
 - **Toolbar on the right**: Area selection, [shapes](/shape-basics), [lines](/shape-line), [texts](/shape-text) and layouts ([align boxes](/shape-alignbox), [tables](/shape-table), [trees](/shape-tree) and [boards](/shape-board)).
-- **Tabs on the right edge**: The inspector, the shape tree, [frames](/frames/frame), [viewports](/navigation#viewports), [icons and templates](/templates-icons), [realtime](/realtime), [MCP](/mcp) and settings.
+- **Tabs on the right edge**: The inspector, the shape tree, [frames](/frames/frame), [viewports](/navigation#viewports), [icons and templates](/templates-icons), [realtime](/realtime), [AI](/mcp) and settings.
 - **Bottom right**: Zoom, undo, redo and help.
 - **Bottom left**: Keys that are available at the moment. This list changes as you select or drag things, so keep an eye on it to discover new operations. See also [Keyboard shortcuts](/shortcuts).
 
