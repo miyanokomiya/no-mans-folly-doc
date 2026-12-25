@@ -12,6 +12,7 @@ The server runs on your device, and the application in your browser connects to 
 - [Node.js](https://nodejs.org/) 22 or later
 - An AI client that supports local MCP servers. AI clients running only on the web or mobile devices can't use this functionality.
 - Google Chrome or other Chromium based browsers are recommended.
+- Internet access. `npx` checks for the latest version of the server whenever it starts.
 
 ## Register the server
 ### Claude Code
@@ -46,7 +47,7 @@ Register `npx -y no-mans-folly-mcp` as a local (stdio) server. See the documenta
 3. Open the `MCP` tab in the right panel, and enter the port and the token in `Local MCP server`.
 4. Click `Connect`. When the browser asks for permission to access other apps and services on this device or the local network, allow it.
 
-The port and the token are saved in the browser, so you only have to click `Connect` from the next time. You need to connect again after the AI client restarts or you open another workspace.
+The port and the token are saved in the browser, so you only have to click `Connect` from the next time. You need to connect again after you reload the page, the AI client restarts, or you open another workspace. Only one browser tab can be connected at a time.
 
 :::tip
 Keep the token secret. It prevents other websites and people from connecting to the server. The token shown by the AI client remains in its conversation, but it works only on your device.
@@ -68,7 +69,7 @@ Keep the token secret. It prevents other websites and people from connecting to 
 For example, you can ask "Draw a sequence of the login process in No-man's folly", "Make an org chart of this team on a new sheet", "Draw an AWS architecture that resizes images uploaded to S3, with icons", "Add a row for phone numbers to the users table", "Fix the labels that don't fit", or "Change the color of all databases in the open sheet to blue".
 
 ### Icons
-The local MCP server downloads icons from the website of No-man's folly when AI searches for or places them, so it needs access to the internet. Icons in the diagram are saved in your workspace.
+The local MCP server downloads the list of icons from the website of No-man's folly when AI searches for icons or reads a sheet having them, and downloads each icon when AI places it. This doesn't send your diagram. Icons in the diagram are saved in your workspace.
 
 These icons are provided by third parties. Follow the terms of [AWS](https://aws.amazon.com/architecture/icons/) and [Google Cloud](https://cloud.google.com/icons) when you use them.
 
@@ -81,7 +82,7 @@ These icons are provided by third parties. Follow the terms of [AWS](https://aws
 - Links, fonts, highlight colors, quotes and nested lists for a part of text are lost when AI rewrites the text.
 
 ## Undo changes made by AI
-`Undo AI edit` appears at the bottom of the application after AI changes the sheet. It reverts changes made by AI one by one. Regular undo reverts only your changes.
+`Undo AI edit` appears at the bottom of the application after AI changes the sheet. It reverts changes made by AI one by one. `Redo AI edit` applies them again. Regular undo reverts only your changes.
 
 - When both you and AI changed the same property, your later change remains. If nothing is left to revert in a change, the previous change is reverted instead.
 - Shapes added by AI are removed even if you changed them afterwards.
@@ -95,9 +96,12 @@ These icons are provided by third parties. Follow the terms of [AWS](https://aws
 - Check if the browser allows the site to access the local network. You can change it in the site settings of the browser.
 
 ### The port is already in use
-Only one AI client can use a port at a time. Close other AI clients, or set another port to `FOLLY_MCP_PORT`, then enter the same port in the application.
+Only one AI client can use a port at a time, and each session of Claude Code counts as one client. Close other clients and sessions, or set another port to `FOLLY_MCP_PORT`, then enter the same port in the application.
+
+For Claude Code, register the server again with these commands, then start Claude Code again. For Claude Desktop, add `"env": { "FOLLY_MCP_PORT": "47292" }` next to `args` in the file, then restart it.
 
 ```sh
+claude mcp remove --scope user no-mans-folly
 claude mcp add --scope user no-mans-folly --env FOLLY_MCP_PORT=47292 -- npx -y no-mans-folly-mcp
 ```
 

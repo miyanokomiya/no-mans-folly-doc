@@ -14,3 +14,4 @@ Google Chromeをお使いの場合、Google Chromeヘルプの[Use web apps](htt
 - 右パネルの`Icons`機能
 - 右パネルの`Templates`機能
 - 右パネルの`Realtime`機能
+- 右パネルの`MCP`機能

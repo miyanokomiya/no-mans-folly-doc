@@ -28,7 +28,7 @@ AI clients can place icons of AWS and Google Cloud as well. See [AI clients (MCP
 
 ## Search
 
-Type keywords in the search box to find templates or icons in the opened group.
+Type keywords in the search box to find templates or icons in the opened group. Common abbreviations and related words, such as `sqs`, work as well.
 
 ## Make your own templates
 
