@@ -19,7 +19,7 @@ ClaudeなどのAIクライアントから、開いている図を読み取った
 1. [No-man's folly](https://no-mans-folly.com/)で図を開きます。
 2. 右パネルの`AI`タブを開き、`AIアクセス`をオンにします。
 3. `接続方法`にあるアドレスをコピーします。
-4. 同じブラウザでClaudeの[コネクタのページ](https://claude.ai/customize/connectors)を開き、コピーしたアドレスをカスタムコネクタとして追加します。別の名前ではClaudeがアプリケーションを見つけられないことがあるため、名前は`No-man's folly`にしてください。TeamプランやEnterpriseプランの場合など、詳しくは[Claudeのガイド](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)を参照してください。
+4. 同じブラウザでClaudeの[コネクタのページ](https://claude.ai/customize/connectors)を開き、コピーしたアドレスをカスタムコネクタとして追加します。TeamプランやEnterpriseプランの場合など、詳しくは[Claudeのガイド](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)を参照してください。
 5. コネクタを接続し、No-man's follyのページで`許可`をクリックします。
 6. Claudeに「No-man's follyで何が開いている？」と聞いてみてください。
 

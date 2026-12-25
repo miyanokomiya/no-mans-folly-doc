@@ -19,7 +19,7 @@ In both ways, **AI clients send what they read to their AI models**.
 1. Open a diagram in [No-man's folly](https://no-mans-folly.com/).
 2. Open the `AI` tab in the right panel, and turn on `AI access`.
 3. Copy the address in `How to connect`.
-4. In the same browser, open the [connectors page](https://claude.ai/customize/connectors) of Claude, and add a custom connector with the address. Name it `No-man's folly`, because Claude may not find the application by another name. See [the guide of Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) for the details, including Team and Enterprise plans.
+4. In the same browser, open the [connectors page](https://claude.ai/customize/connectors) of Claude, and add a custom connector with the address. See [the guide of Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) for the details, including Team and Enterprise plans.
 5. Connect it, and click `Allow` in the page of No-man's folly.
 6. Ask Claude "What is open in No-man's folly?".
 
