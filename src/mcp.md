@@ -54,26 +54,32 @@ Keep the token secret. It prevents other websites and people from connecting to 
 
 ## What AI can do
 - List all sheets, and read any sheet.
+- Add, rename and open sheets.
+- See the open sheet as an image to check its appearance.
 - Add, update and delete shapes, texts and connectors in the open sheet.
+- Arrange shapes in rows and columns with [align boxes](/shape-alignbox), and make org charts and mind maps with [trees](/shape-tree).
+- Mix styles within a text, such as a bold name above a smaller role, and make bullet and numbered lists.
 - Label connectors, choose line styles, line heads and where they attach, and group shapes.
 - Add tables, edit their cells, insert and delete rows and columns, and connect rows to other shapes.
 - Find labels that don't fit their shapes, and grow the shapes to fit them.
 - Export the open sheet, or some shapes in it, as an SVG file. Files are saved in the `.no-mans-folly-mcp/exports` folder in your home folder.
 
-For example, you can ask "Draw a sequence of the login process in No-man's folly", "Add a row for phone numbers to the users table", "Fix the labels that don't fit", or "Change the color of all databases in the open sheet to blue".
+For example, you can ask "Draw a sequence of the login process in No-man's folly", "Make an org chart of this team on a new sheet", "Add a row for phone numbers to the users table", "Fix the labels that don't fit", or "Change the color of all databases in the open sheet to blue".
 
 ### Restrictions
-- AI can edit only the open sheet.
+- AI can edit only the open sheet. It switches the sheet you're viewing when it opens or adds another one.
+- AI can't delete sheets.
 - AI can't change or delete locked shapes. Lock shapes you want to protect. Locked shapes can still be adjusted automatically, such as connectors following the shapes they're attached to.
-- AI can add only basic shapes, text shapes, tables, connectors and groups. It can't add frames and other shapes with layouts, merge cells other than the title of a table, or put shapes other than text in cells.
-- Styles for a part of text, such as a bold word, are lost when AI rewrites the text.
+- AI can add only basic shapes, text shapes, tables, align boxes, trees, connectors and groups. It can't add frames, boards and other shapes, merge cells other than the title of a table, or put shapes other than text in cells.
+- Links, fonts, highlight colors, quotes and nested lists for a part of text are lost when AI rewrites the text.
 
 ## Undo changes made by AI
 `Undo AI edit` appears at the bottom of the application after AI changes the sheet. It reverts changes made by AI one by one. Regular undo reverts only your changes.
 
 - When both you and AI changed the same property, your later change remains. If nothing is left to revert in a change, the previous change is reverted instead.
 - Shapes added by AI are removed even if you changed them afterwards.
-- The history is cleared when you switch sheets.
+- The history is cleared when you or AI switch sheets.
+- Adding and renaming sheets can't be undone.
 
 ## Troubleshooting
 ### Failed to connect
