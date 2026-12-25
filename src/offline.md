@@ -14,3 +14,4 @@ These functionalities require online connection so they don't work offline.
 - `Icons` in the right panel
 - `Templates` in the right panel
 - `Realtime` in the right panel
+- `MCP` in the right panel

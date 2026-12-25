@@ -24,9 +24,11 @@ The `Icons` tab contains icons for system architecture diagrams.
 
 These icons are provided by third parties. Follow the terms on the page linked at the top of each group when you use them.
 
+AI clients can place icons of AWS and Google Cloud as well. See [AI clients (MCP)](/mcp#icons).
+
 ## Search
 
-Type keywords in the search box to find templates or icons in the opened group.
+Type keywords in the search box to find templates or icons in the opened group. Common abbreviations and related words, such as `sqs`, work as well.
 
 ## Make your own templates
 
