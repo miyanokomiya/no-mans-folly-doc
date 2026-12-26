@@ -96,7 +96,7 @@ Keep the token secret. It prevents other websites and people from connecting to 
 ## What AI can do
 - List all sheets, and read any sheet.
 - Add, rename and open sheets.
-- See the open sheet as an image to check its appearance.
+- See any sheet as an image to check its appearance, without switching the sheet you're viewing.
 - Add, update and delete shapes, texts and connectors in the open sheet.
 - Arrange shapes in rows and columns with [align boxes](/shape-alignbox), and make org charts and mind maps with [trees](/shape-tree).
 - Find and place [icons](/templates-icons#icons) of AWS and Google Cloud, with labels.
