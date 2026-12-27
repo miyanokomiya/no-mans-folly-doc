@@ -116,7 +116,7 @@ These icons are provided by third parties. Follow the terms of [AWS](https://aws
 
 ### Restrictions
 - When AI opens or adds a sheet, the sheet you're viewing switches to it.
-- In a realtime room, AI can't edit a sheet that isn't open when it's blank or its content isn't in your browser yet, unless you have a workspace open. Open the sheet first.
+- In a realtime room without a workspace open, AI can't edit a sheet that isn't open if it's blank or its content can't be fetched from other members. Open the sheet first.
 - AI can't delete sheets.
 - AI can't change or delete locked shapes. Lock shapes you want to protect. Locked shapes can still be adjusted automatically, such as connectors following the shapes they're attached to.
 - AI can add only basic shapes, text shapes, icons, tables, boards, align boxes, trees, connectors and groups. It can't add frames and other shapes, reorder columns and lanes of a board, merge cells other than the title of a table, or put shapes other than text in cells.
@@ -124,7 +124,7 @@ These icons are provided by third parties. Follow the terms of [AWS](https://aws
 - Links, fonts, highlight colors, quotes and nested lists for a part of text are lost when AI rewrites the text.
 
 ## Undo changes made by AI
-`Undo AI edit` appears at the bottom of the application after AI changes the sheet. It reverts changes made by AI one by one. `Redo AI edit` applies them again. Regular undo reverts only your changes.
+`Undo AI edit` appears at the bottom of the application after AI changes the open sheet. It reverts changes made by AI one by one. `Redo AI edit` applies them again. Regular undo reverts only your changes.
 
 When AI changes a sheet that isn't open, a message appears, and the name of the sheet is marked with `AI` until you open it. Open the sheet to use `Undo AI edit`.
 
