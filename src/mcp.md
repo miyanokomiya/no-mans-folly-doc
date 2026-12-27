@@ -39,7 +39,7 @@ Other AI clients on your device that support remote MCP servers may work as well
 
 ### Control the access
 - AI clients can read all sheets of any diagram you open in the browser tab where `AI access` is on. It can be on in only one tab at a time.
-- AI clients can edit the open sheet, and add, rename or open sheets, only while `Allow editing` is on. It's off by default.
+- AI clients can edit any sheet of the diagram, and add, rename or open sheets, only while `Allow editing` is on. It's off by default.
 - Turn off `AI access` to stop it for now. The AI clients can use it again when you turn it on.
 - Click `Disconnect all AI apps` in `How to connect` to remove the access you allowed. The access also expires when it hasn't been used for 30 days.
 
@@ -97,7 +97,7 @@ Keep the token secret. It prevents other websites and people from connecting to 
 - List all sheets, and read any sheet.
 - Add, rename and open sheets.
 - See any sheet as an image to check its appearance, without switching the sheet you're viewing.
-- Add, update and delete shapes, texts and connectors in the open sheet.
+- Add, update and delete shapes, texts and connectors in any sheet, without switching the sheet you're viewing.
 - Arrange shapes in rows and columns with [align boxes](/shape-alignbox), and make org charts and mind maps with [trees](/shape-tree).
 - Find and place [icons](/templates-icons#icons) of AWS and Google Cloud, with labels.
 - Mix styles within a text, such as a bold name above a smaller role, and make bullet and numbered lists.
@@ -115,7 +115,8 @@ The local MCP server, or your browser when you use AI access, downloads the list
 These icons are provided by third parties. Follow the terms of [AWS](https://aws.amazon.com/architecture/icons/) and [Google Cloud](https://cloud.google.com/icons) when you use them.
 
 ### Restrictions
-- AI can edit only the open sheet. It switches the sheet you're viewing when it opens or adds another one.
+- When AI opens or adds a sheet, the sheet you're viewing switches to it.
+- In a realtime room, AI can't edit a sheet that isn't open when it's blank or its content isn't in your browser yet, unless you have a workspace open. Open the sheet first.
 - AI can't delete sheets.
 - AI can't change or delete locked shapes. Lock shapes you want to protect. Locked shapes can still be adjusted automatically, such as connectors following the shapes they're attached to.
 - AI can add only basic shapes, text shapes, icons, tables, boards, align boxes, trees, connectors and groups. It can't add frames and other shapes, reorder columns and lanes of a board, merge cells other than the title of a table, or put shapes other than text in cells.
@@ -125,9 +126,11 @@ These icons are provided by third parties. Follow the terms of [AWS](https://aws
 ## Undo changes made by AI
 `Undo AI edit` appears at the bottom of the application after AI changes the sheet. It reverts changes made by AI one by one. `Redo AI edit` applies them again. Regular undo reverts only your changes.
 
+When AI changes a sheet that isn't open, a message appears, and the name of the sheet is marked with `AI` until you open it. Open the sheet to use `Undo AI edit`.
+
 - When both you and AI changed the same property, your later change remains. If nothing is left to revert in a change, the previous change is reverted instead.
 - Shapes added by AI are removed even if you changed them afterwards.
-- The history is cleared when you or AI switch sheets.
+- The history of the open sheet is cleared when you or AI switch to another one.
 - Adding and renaming sheets can't be undone.
 
 ## Troubleshooting of the local MCP server
