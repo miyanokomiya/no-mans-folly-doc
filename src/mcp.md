@@ -37,8 +37,17 @@ claude mcp login no-mans-folly-remote
 
 Other AI clients on your device that support remote MCP servers may work as well, but they haven't been tested.
 
+### Connected browser
+Most remote MCP servers connect an AI client to your account of a service. No-man's folly has no such account, so AI access connects it to **the browser where you clicked `Allow`**. It can reach only the tab of that browser where `AI access` is on.
+
+- **Use Claude on another device:** The connector belongs to your Claude account, so you can also ask from other devices, such as the Claude mobile app. Claude still reads and edits the diagram in the connected browser, so keep the tab open there and the device awake.
+- **Switch to another tab:** Turn on `AI access` in another tab of the same browser. You don't need to connect again.
+- **Switch to another browser:** Turn on `AI access` in the new browser. Then disconnect the connector in Claude, connect it again from the new browser, and click `Allow` there. Other devices and other profiles of the same browser count as other browsers. For Claude Code, run `claude mcp logout no-mans-folly-remote`, then `claude mcp login no-mans-folly-remote`, and click `Allow` in the new browser.
+
+If the AI client says that no diagram is open, or reads a different diagram, even though `AI access` is on, it may be connected to another browser. This also happens after you clear the site data of the browser. Connect it again in the same way as switching to another browser.
+
 ### Control the access
-- AI clients can read all sheets of any diagram you open in the browser tab where `AI access` is on. It can be on in only one tab at a time.
+- AI clients can read all sheets of any diagram you open in the browser tab where `AI access` is on. It can be on in only one tab of a browser at a time.
 - AI clients can edit any sheet of the diagram, and add, rename or open sheets, only while `Allow editing` is on. It's off by default.
 - Turn off `AI access` to stop it for now. The AI clients can use it again when you turn it on.
 - Click `Disconnect all AI apps` in `How to connect` to remove the access you allowed. The access also expires when it hasn't been used for 30 days.
