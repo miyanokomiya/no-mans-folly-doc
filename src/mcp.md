@@ -104,7 +104,7 @@ Keep the token secret. It prevents other websites and people from connecting to 
 
 ## What AI can do
 - List all sheets, and read any sheet.
-- Add, rename and open sheets.
+- Add sheets without switching the sheet you're viewing, and rename and open sheets.
 - See any sheet as an image to check its appearance, without switching the sheet you're viewing.
 - Add, update and delete shapes, texts and connectors in any sheet, without switching the sheet you're viewing.
 - Arrange shapes in rows and columns with [align boxes](/shape-alignbox), and make org charts and mind maps with [trees](/shape-tree).
@@ -124,8 +124,8 @@ The local MCP server, or your browser when you use AI access, downloads the list
 These icons are provided by third parties. Follow the terms of [AWS](https://aws.amazon.com/architecture/icons/) and [Google Cloud](https://cloud.google.com/icons) when you use them.
 
 ### Restrictions
-- When AI opens or adds a sheet, the sheet you're viewing switches to it.
-- In a realtime room without a workspace open, AI can't edit a sheet that isn't open if it's blank or its content can't be fetched from other members. Open the sheet first.
+- When AI opens a sheet, the sheet you're viewing switches to it. A sheet added by AI opens only when you ask to see it.
+- In a realtime room without a workspace open, AI can't edit a sheet that isn't open if it's blank or its content can't be fetched from other members. Open the sheet first. This doesn't apply to blank sheets that AI has just added.
 - AI can't delete sheets.
 - AI can't change or delete locked shapes. Lock shapes you want to protect. Locked shapes can still be adjusted automatically, such as connectors following the shapes they're attached to.
 - AI can add only basic shapes, text shapes, icons, tables, boards, align boxes, trees, connectors and groups. It can't add frames and other shapes, reorder columns and lanes of a board, merge cells other than the title of a table, or put shapes other than text in cells.
