@@ -17,10 +17,10 @@ Diagram file contains general data of all sheets.
 Each sheet is saved as a separate file named `[sheet id].folly`.  You can see id of the sheet in URL query `sheet=[sheet id]` when you open the sheet.  
 Sheet file contains shape data of the sheet.
 
-When you delete a sheet in the app, its file stays in the workspace by default. To delete the file too, check the option in the dialog:
+When you delete a sheet in the app, its file stays in the workspace by default. To delete the file too, check the option in the confirmation dialog:
 
 - **Local folder**: `Delete its file as well` deletes the file. It can't be restored.
-- **Google Drive**: `Move its file to the trash as well` moves the file to the trash of Google Drive. Only the owner of the file can do this.
+- **Google Drive**: `Move its file to the trash as well` moves the file to the Google Drive trash. Only the owner of the file can do this.
 
 Images in the sheet stay in the [asset folder](#asset-folder) either way.
 
